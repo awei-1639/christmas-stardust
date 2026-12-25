@@ -82,21 +82,6 @@
         radial-gradient(ellipse 76% 72% at 50% 48%, transparent 38%, rgba(2, 4, 12, 0.38) 82%, rgba(2, 3, 10, 0.74) 100%);
     }
 
-    /* Shutter flash for Polaroid camera */
-    .shutter-flash {
-      position: fixed;
-      inset: 0;
-      background: #fffaf0;
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
-    .shutter-flash.snap {
-      opacity: 0.92;
-      transition: opacity 0.04s ease;
-    }
-
     /* Top Title Overlay */
     .hero-header {
       position: fixed;
@@ -710,50 +695,6 @@
       box-shadow: 0 0 20px rgba(243, 201, 139, 0.24);
     }
 
-    /* Polaroid Developing Card */
-    .polaroid-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      transform: translateY(24px) rotate(-1.6deg) scale(0.94);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .modal-backdrop.open .polaroid-stage {
-      transform: translateY(0) rotate(-1.6deg) scale(1);
-    }
-    .polaroid-frame {
-      position: relative;
-      width: min(338px, 84vw);
-      background: #f5efe4;
-      padding: 14px 14px 16px;
-      border-radius: 6px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72), 0 4px 14px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-    }
-    canvas#polaroidCanvas {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 2px;
-      transition: filter 2.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease;
-    }
-    canvas#polaroidCanvas.developing {
-      filter: brightness(2.05) contrast(0.32) sepia(0.68) blur(5px);
-    }
-    .polaroid-actions {
-      display: flex;
-      gap: 10px;
-      transform: rotate(1.6deg);
-    }
-    .polaroid-hint {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      color: var(--accent-strong);
-      opacity: 0.85;
-      transform: rotate(1.6deg);
-    }
-
     /* Scratch-Off Voucher */
     .scratch-wrap {
       position: relative;
@@ -974,7 +915,6 @@
   <canvas id="scene"></canvas>
   <canvas id="frost"></canvas>
   <div class="vignette"></div>
-  <div class="shutter-flash" id="shutterFlash"></div>
 
   <!-- Header -->
   <header class="hero-header">
@@ -1033,7 +973,7 @@
 
   <div class="ornament-tip" id="ornamentTip"></div>
   <div class="toast" id="toast"></div>
-  <div class="hint-line" id="hintLine">拖动旋转 · 点彩球拆信 · 试试「起雾」与「拍立得」</div>
+  <div class="hint-line" id="hintLine">拖动旋转 · 点彩球拆信 · 试试「起雾」与「许愿」</div>
 
   <!-- Wish & Constellation Input -->
   <div class="wish-bar" id="wishBar">
@@ -1076,13 +1016,6 @@
       </svg>
       <span>许愿</span>
     </button>
-    <button class="dock-btn" id="polaroidBtn" title="拍一张会慢慢显影的圣诞拍立得">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-        <circle cx="12" cy="13" r="4"></circle>
-      </svg>
-      <span>拍立得</span>
-    </button>
     <button class="dock-btn" id="giftBtn" title="隐藏圣诞彩蛋">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="8" width="18" height="4" rx="1"></rect>
@@ -1107,20 +1040,6 @@
       <p class="card-body" id="noteBody"></p>
       <div class="card-sign" id="noteSign"></div>
       <button class="card-action" id="noteNext">收下这束星光</button>
-    </div>
-  </div>
-
-  <!-- Polaroid Developing Modal -->
-  <div class="modal-backdrop" id="polaroidModal" role="dialog" aria-modal="true">
-    <div class="polaroid-stage">
-      <div class="polaroid-frame">
-        <canvas id="polaroidCanvas" width="700" height="860"></canvas>
-      </div>
-      <div class="polaroid-hint" id="polaroidStatus">📷 正在显影中……就像等待下雪的圣诞夜</div>
-      <div class="polaroid-actions">
-        <button class="card-action" id="polaroidSave">保存拍立得</button>
-        <button class="card-action" id="polaroidClose" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.22);">返回窗边</button>
-      </div>
     </div>
   </div>
 
@@ -1168,7 +1087,7 @@
         { title: "第五颗星 · 快乐加倍", tag: "好运", color: ["#ffe7c2", "#e88d4f", "#733915"], body: "熬夜之后没有黑眼圈，点外卖次次不踩雷，等红灯永远刚好变绿，想见的人也刚好在往你这边走。" },
         { title: "第六颗星 · 偶尔偷懒", tag: "治愈", color: ["#ffe0eb", "#d97a9d", "#6a2640"], body: "如果哪天觉得累了，也不用硬撑着当满分选手。允许自己慢半拍，允许天气变冷就早点缩进被窝里。" },
         { title: "第七颗星 · 留点期待", tag: "未来", color: ["#f6f2ff", "#b89ee6", "#45336c"], body: "今年的冬天已经过了一半，接下来还有跨年烟花、春天第一阵风，以及很多我们还没来得及去打卡的好吃小店。" },
-        { title: "第八颗星 · 圣诞快乐", tag: "星愿", color: ["#fffaf0", "#e6c385", "#7a5e2c"], body: "圣诞快乐呀。记得点一下「拍立得」，拍一张你刚才擦开雾气的圣诞树发回来给我看看哦。" }
+        { title: "第八颗星 · 圣诞快乐", tag: "星愿", color: ["#fffaf0", "#e6c385", "#7a5e2c"], body: "圣诞快乐呀。这棵树上的每一粒光，都藏着一句「愿你一直快乐」。记得去打开右下角的「彩蛋」看看哦。" }
       ],
       voucher: {
         main: "美食 × n，陪伴 × n",
@@ -1377,22 +1296,6 @@
       chimeLantern() {
         if (!this.ensure()) return;
         [392, 523.25, 659.25, 987.77].forEach((f, i) => this.bell(f, 0.12, 2.4, i * 0.09));
-      }
-      playShutter() {
-        if (!this.ensure()) return;
-        const t = this.ctx.currentTime;
-        const src = this.ctx.createBufferSource();
-        src.buffer = this.noiseBuf;
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 1.6;
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.exponentialRampToValueAtTime(0.45, t + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
-        src.connect(bp); bp.connect(g); g.connect(this.master);
-        src.start(t); src.stop(t + 0.09);
-        // tiny mechanical second click
-        this.bell(140, 0.12, 0.09, 0.035);
       }
       playFrostWhoosh() {
         if (!this.ensure()) return;
@@ -2584,111 +2487,6 @@
     requestAnimationFrame(frame);
 
     /* =====================================================================
-     *  📷 圣诞拍立得显影生成器（可直接保存高清 PNG 发回给 TA！）
-     * ===================================================================== */
-    const polaroidBtn = document.getElementById("polaroidBtn");
-    const polaroidModal = document.getElementById("polaroidModal");
-    const polaroidCanvas = document.getElementById("polaroidCanvas");
-    const polaroidStatus = document.getElementById("polaroidStatus");
-    const shutterFlash = document.getElementById("shutterFlash");
-
-    function takePolaroid() {
-      sound.playShutter();
-      shutterFlash.classList.add("snap");
-      setTimeout(() => shutterFlash.classList.remove("snap"), 90);
-
-      const pctx = polaroidCanvas.getContext("2d");
-      const pw = polaroidCanvas.width, ph = polaroidCanvas.height;
-      pctx.clearRect(0, 0, pw, ph);
-
-      // Clean warm film base
-      pctx.fillStyle = "#f5efe4";
-      pctx.fillRect(0, 0, pw, ph);
-
-      // Crop central square-ish window from live scene (+ frost overlay if active!)
-      const photoSize = 656;
-      const sx = Math.max(0, (canvas.width - Math.min(canvas.width, canvas.height)) * 0.5);
-      const sy = Math.max(0, (canvas.height - Math.min(canvas.width, canvas.height)) * 0.5);
-      const cropDim = Math.min(canvas.width, canvas.height);
-
-      pctx.save();
-      pctx.beginPath(); pctx.rect(22, 22, photoSize, photoSize); pctx.clip();
-      pctx.drawImage(canvas, sx, sy, cropDim, cropDim, 22, 22, photoSize, photoSize);
-      if (frostActive) {
-        pctx.drawImage(frostCanvas, sx, sy, cropDim, cropDim, 22, 22, photoSize, photoSize);
-      }
-      // Subtle vintage film tint & light leak
-      pctx.fillStyle = targetTheme.polaroidTint;
-      pctx.fillRect(22, 22, photoSize, photoSize);
-      const leak = pctx.createLinearGradient(22, 22, photoSize, photoSize);
-      leak.addColorStop(0, "rgba(255, 220, 175, 0.14)");
-      leak.addColorStop(0.35, "rgba(255, 220, 175, 0)");
-      leak.addColorStop(1, "rgba(18, 12, 32, 0.18)");
-      pctx.fillStyle = leak;
-      pctx.fillRect(22, 22, photoSize, photoSize);
-
-      // Authentic film orange date stamp bottom-right inside photo
-      const now = new Date();
-      const stamp = "'" + String(now.getFullYear()).slice(2) + " " + pad2(now.getMonth() + 1) + " " + pad2(now.getDate()) + "  " + pad2(now.getHours()) + ":" + pad2(now.getMinutes());
-      pctx.font = '500 22px "Cormorant Garamond", serif';
-      pctx.fillStyle = "rgba(255, 194, 118, 0.85)";
-      pctx.textAlign = "right";
-      pctx.shadowColor = "rgba(0,0,0,0.6)"; pctx.shadowBlur = 6;
-      pctx.fillText(stamp, 656, 652);
-      pctx.restore();
-
-      // Handwritten Polaroid footer caption
-      const found = ornaments.filter(o => o.found).length;
-      pctx.shadowBlur = 0;
-      pctx.fillStyle = "#2b231d";
-      pctx.font = 'italic 40px "Cormorant Garamond", Georgia, serif';
-      pctx.textAlign = "left";
-      pctx.fillText("Merry Christmas", 38, 754);
-
-      pctx.fillStyle = "#6e5c4e";
-      pctx.font = '400 21px "Noto Serif SC", serif';
-      pctx.fillText(`留给「${CONFIG.recipient}」的一晚星光 · ${found}/8 颗彩蛋`, 38, 804);
-
-      // Wax-seal-like tiny red gold stamp on bottom-right
-      pctx.save();
-      pctx.translate(612, 768);
-      pctx.rotate(0.12);
-      pctx.strokeStyle = "#b55d53";
-      pctx.lineWidth = 2.5;
-      pctx.beginPath(); pctx.arc(0, 0, 42, 0, Math.PI * 2); pctx.stroke();
-      pctx.fillStyle = "#b55d53";
-      pctx.font = '600 18px "Cormorant Garamond", serif';
-      pctx.textAlign = "center";
-      pctx.fillText("NO.1225", 0, -2);
-      pctx.font = '400 13px "Noto Serif SC", serif';
-      pctx.fillText("圣诞限定", 0, 18);
-      pctx.restore();
-
-      // Trigger real developing animation!
-      polaroidCanvas.classList.add("developing");
-      polaroidStatus.textContent = "📷 正在显影中……就像等待下雪的圣诞夜";
-      polaroidModal.classList.add("open");
-      setTimeout(() => {
-        polaroidCanvas.classList.remove("developing");
-      }, 120);
-      setTimeout(() => {
-        polaroidStatus.textContent = "✨ 显影完成！保存发回给我，当成今年的圣诞合影吧";
-        sound.chimeSoft(5);
-      }, 2650);
-    }
-
-    polaroidBtn.addEventListener("click", takePolaroid);
-    document.getElementById("polaroidClose").addEventListener("click", () => polaroidModal.classList.remove("open"));
-    polaroidModal.addEventListener("click", (e) => { if (e.target === polaroidModal) polaroidModal.classList.remove("open"); });
-    document.getElementById("polaroidSave").addEventListener("click", () => {
-      const link = document.createElement("a");
-      link.download = `christmas-polaroid-2026.png`;
-      link.href = polaroidCanvas.toDataURL("image/png");
-      link.click();
-      showToast("📷 拍立得已保存，快去分享吧！");
-    });
-
-    /* =====================================================================
      *  🎁 其余 UI 控制：进度、主题、混音台、星河、许愿、刮刮卡
      * ===================================================================== */
     const progressDotsEl = document.getElementById("progressDots");
@@ -2790,7 +2588,7 @@
       document.getElementById("noteSign").textContent = `— from ${CONFIG.sender}`;
       noteModal.classList.add("open");
       if (firstFind && ornaments.filter(x => x.found).length === ornaments.length) {
-        setTimeout(() => showToast("✨ 全部 8 颗彩蛋集齐！拍张拍立得留念吧"), 600);
+        setTimeout(() => showToast("✨ 全部 8 颗彩蛋已集齐，快去刮开右下角彩蛋吧"), 600);
       }
     }
     const closeNote = () => noteModal.classList.remove("open");
