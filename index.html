@@ -1144,7 +1144,7 @@
         <canvas id="scratchCanvas"></canvas>
       </div>
       <div class="card-sign" id="voucherStatus">轻轻刮开，好运即刻显影 ✨</div>
-      <button class="card-action" id="giftAction">截屏留念，或直接兑现</button>
+      <button class="card-action" id="giftAction">收下这份惊喜</button>
     </div>
   </div>
 
@@ -1172,7 +1172,7 @@
       ],
       voucher: {
         main: "美食 × n，陪伴 × n",
-        sub: "想吃的都安排上，有效期：整个冬天都作数"
+        sub: "想吃的都安排上，有效期：永远"
       }
     };
 
@@ -2850,7 +2850,7 @@
         for (let i = 3; i < data.length; i += 64) { total++; if (data[i] < 128) cleared++; }
         if (cleared / total > 0.42 && !scratchCleared) {
           scratchCleared = true; scratchCanvas.classList.add("cleared");
-          voucherStatus.textContent = "🎉 兑换成功！截屏发给我，随时兑现";
+          voucherStatus.textContent = "🎉 已解锁，随时有效 ✨";
           sound.chimeSparkle();
           spawnBursts(W * 0.5, H * 0.48, 72, themeState.goldWarm, 1.5);
         }
@@ -2863,7 +2863,7 @@
     const closeGift = () => giftModal.classList.remove("open");
     document.getElementById("giftClose").addEventListener("click", closeGift);
     document.getElementById("giftAction").addEventListener("click", () => {
-      if (!scratchCleared) { scratchCleared = true; scratchCanvas.classList.add("cleared"); voucherStatus.textContent = "🎉 已帮你揭晓！截屏发给我，随时兑现"; sound.chimeSparkle(); spawnBursts(W * 0.5, H * 0.5, 64, themeState.goldWarm, 1.35); }
+      if (!scratchCleared) { scratchCleared = true; scratchCanvas.classList.add("cleared"); voucherStatus.textContent = "🎉 已帮你揭晓，随时有效 ✨"; sound.chimeSparkle(); spawnBursts(W * 0.5, H * 0.5, 64, themeState.goldWarm, 1.35); }
       else closeGift();
     });
     giftModal.addEventListener("click", (e) => { if (e.target === giftModal) closeGift(); });
